@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programmer & Videomaker Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .navbar-dark .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      filter: brightness(100%);
+    }
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      font-size: 1.4rem;
+    }
+    .about-photo {
+      border-radius: 50%;
+      border: 3px solid #3b7cff;
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+    .btn-primary {
+      background-color: #3b7cff;
+      border-color: #3b7cff;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #2f58c6;
+      border-color: #2f58c6;
+    }
+    .websites-wrapper {
+      position: relative;
+      perspective: 1000px;
+      margin-bottom: 3rem;
+    }
+    .websites-wrapper img {
+      border-radius: 12px;
+      box-shadow: 0 15px 30px rgb(59 124 255 / 0.5);
+      max-width: 100%;
+      margin: 0 auto;
+      display: block;
+      transition: transform 0.4s ease;
+      cursor: grab;
+      user-select: none;
+    }
+    .websites-container {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: nowrap;
+      justify-content: center;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .websites-container::-webkit-scrollbar {
+      display: none;
+    }
+    .project-card {
+      background: #0f1929;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      color: white;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      min-width: 180px;
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem;
+      text-shadow: 0 0 5px rgba(0,0,0,0.8);
+    }
+    .project-card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 20px rgb(59 124 255 / 0.6);
+      z-index: 10;
+    }
+    .project-card img {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      z-index: 0;
+      border-radius: 0.7rem;
+      transition: filter 0.3s ease;
+    }
+    .project-card:hover img {
+      filter: brightness(0.5);
+    }
+    .project-title {
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    .project-desc {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      position: relative;
+      z-index: 1;
+    }
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .video-card {
+      position: relative;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      cursor: pointer;
+      color: white;
+      background-color: #0f1929;
+      box-shadow: 0 4px 15px rgb(0 0 0 / 0.6);
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1rem;
+      text-shadow: 0 0 6px rgba(0,0,0,0.7);
+      transition: transform 0.25s ease;
+    }
+    .video-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgb(59 124 255 / 0.7);
+      z-index: 5;
+    }
+    .video-card img {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      filter: brightness(0.3);
+      z-index: 0;
+      transition: filter 0.3s ease;
+      border-radius: 0.7rem;
+    }
+    .video-card:hover img {
+      filter: brightness(0.45);
+    }
+    .video-title {
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    .video-desc {
+      position: relative;
+      z-index: 1;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+    @media (max-width: 991px) {
+      .websites-container {
+        justify-content: flex-start;
+      }
+      .project-card {
+        min-width: 140px;
+        height: 200px;
+      }
+      .videos-grid {
+        grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+      }
+      .video-card {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark px-3" aria-label="Main navigation">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Jadson Costa</a>
+      <div>
+        <button class="btn btn-primary">Workspace</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container  py-5" style="background-image: url('imagens/fotoprofissional.png'); background-repeat: no-repeat;">
+    <div class="row gy-5 align-items-center">
+      <!-- About Me -->
+      <section class="text-center align-items-center text-lg-start">
+        <h2 class="fw-bold display-6 mt-3">Programador & Criador de vídeo</h2>
+        <p style="font-size:0.9rem; line-height:1.4; color:white;">
+            Meu nome é Jadson Amorim, sou programador e estudante de Ciência da Computação na UFES – Universidade Federal do Espírito Santo. Atuo com desenvolvimento de soluções digitais e sou apaixonado por tecnologia que transforma realidades.
+
+Já atuei como desenvolvedor na Fatto Consultoria e Sistemas, onde tive contato com projetos robustos e práticas profissionais do mercado de software. Hoje, estou trilhando meu caminho como empreendedor digital, unindo minhas habilidades técnicas à visão de impacto social e cultural.
+
+Sou o criador do Samatour, uma iniciativa local que busca conectar turistas, moradores e pequenos empreendedores por meio da tecnologia, promovendo um turismo mais inteligente, humano e sustentável na cidade de São Mateus/ES. Acreditamos que a valorização da cultura, das experiências e das pessoas pode ser uma ponte para o desenvolvimento da cidade.
+
+Tive a oportunidade de participar de eventos e ambientes de inovação e empreendedorismo como a incubação no Bússola Hub, o que ampliou minha visão de negócio, validação de ideias e criação de soluções com propósito.
+
+Hoje, atuo oferecendo serviços criativos e personalizados, como:
+
+Criação de sites institucionais
+
+Produção de vídeos promocionais com drone
+
+Desenvolvimento de soluções digitais sob medida
+        </p>
+        <ul class="list-unstyled" style="font-size: 0.9rem; opacity: 0.8;">
+          <li>✓ Experiência em desenvolvimento de sites e soluções web.</li>
+          <li>✓ Editor de vídeos, e criador de conteúdo</li>
+          <li>✓ Empreendedor capixaba</li>
+        </ul>
+        <button type="button" class="btn btn-primary mt-3">Discover More</button>
+      </section>
+
+    <!-- Projects and Videos -->
+    <div class="row mt-5 gy-4">
+      <!-- Projects -->
+      <section class="col-lg-6">
+        <h3 class="section-title">Projetos</h3>
+        <a href="www.samatour.com.br" target="_blank" style="text-decoration: none"><div class="project-card position-relative mb-4">
+          <img src="imagens/samatour.png" style="width: 100%;"/>
+          <div>
+            <div class="project-title">samatour</div>
+            <div class="project-desc">Plataforma de experiências turísticas</div>
+          </div>
+        </div></a>
+      </section>
+
+      <!-- Videomaker -->
+      <section class="col-lg-6">
+        <h3 class="section-title">Vídeos</h3>
+        <div class="videos-grid">
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2adca695-a48c-4259-9cfe-209bc7bab83a.png" alt="Videomaker portrait outdoors wearing bandana and holding professional camera" />
+            <div>
+              <div class="video-title">Wearing Iora</div>
+              <div class="video-desc">Outdoor cinematic fashion shoot with dynamic movement.</div>
+            </div>
+          </div>
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d7c778a7-9ebd-494a-9afb-3e6b67054404.png" alt="Dancing videography capturing motion with colorful street art background" />
+            <div>
+              <div class="video-title">Street Dance Vibes</div>
+              <div class="video-desc">Capturing expressive dance visuals in urban environments.</div>
+            </div>
+          </div>
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b2b46395-63a1-4f47-bfa3-26275ee59e4f.png" alt="Man holding microphone setup in podcast style video background" />
+            <div>
+              <div class="video-title">Podcast Promo</div>
+              <div class="video-desc">Engaging promo shots for a martial arts podcast.</div>
+            </div>
+          </div>
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eba6db83-5a15-4741-9b29-af772692a440.png" alt="Black and white close-up video portrait with dramatic lighting" />
+            <div>
+              <div class="video-title">Dramatic Portrait</div>
+              <div class="video-desc">Emotionally charged black and white portrait series.</div>
+            </div>
+          </div>
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/af691947-b299-4103-a7da-9df319036460.png" alt="Man shooting a video camera in a studio setup" />
+            <div>
+              <div class="video-title">Studio Shoot</div>
+              <div class="video-desc">Professional indoor video production session highlight.</div>
+            </div>
+          </div>
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c01edf79-6a87-46ef-9457-4a0a2d2082e7.png" alt="Grayscale portrait with modern soft lighting and serious expression" />
+            <div>
+              <div class="video-title">Portrait Lighting</div>
+              <div class="video-desc">Experimenting with advanced lighting for videography.</div>
+            </div>
+          </div>
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5403b2e8-0229-4456-b895-b0adbe42423c.png" alt="Man posing in contemporary style with creative use of shadow and highlights" />
+            <div>
+              <div class="video-title">Stylized Pose</div>
+              <div class="video-desc">Creative portraiture with artistic shadow play.</div>
+            </div>
+          </div>
+          <div class="video-card position-relative">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bfb89e17-a2c1-4329-a732-2e42465852fe.png" alt="Close-up cinematic portrait of a man with intense expression" />
+            <div>
+              <div class="video-title">Close Up Cinema</div>
+              <div class="video-desc">Tense close-up shots for cinematic storytelling.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
