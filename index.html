@@ -84,19 +84,93 @@
         text-decoration: none;
         color: white;
     }
+    /* Drone container */
+.drone-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+/* Imagem do drone */
+.drone-img {
+  width: 400px;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+/* Zoom no hover */
+.drone-wrapper:hover .drone-img {
+  transform: scale(1.15);
+}
+
+/* Card flutuante */
+.drone-card {
+  position: absolute;
+  top: -10px;
+  left: 200px;
+  background: #0f1929;
+  border: 1px solid #3b7cff;
+  border-radius: 12px;
+  padding: 14px;
+  width: 300px;
+  box-shadow: 0 8px 25px rgba(59,124,255,0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Exibir card no hover */
+.drone-wrapper:hover .drone-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Texto do card */
+.drone-card h6 {
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #3b7cff;
+}
+
+.drone-card p {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .drone-card {
+    left: 0;
+    top: 110%;
+    width: 100%;
+  }
+}
   </style>
 </head>
 
 <body>
 
   <!-- Navbar -->
-  <nav class="navbar navbar-dark bg-dark px-3">
-    <a class="navbar-brand" href="#">Jadson Costa Filmagens</a>
+  <nav class="navbar navbar-light px-3">
+    <a class="navbar-brand" href="#" style="color:white">Jadson Costa Filmagens</a>
   </nav>
 
   <!-- MAIN CONTAINER -->
   <main class="container  py-5" style="background-image: url('imagens/fotoprofissional.png'); background-repeat: no-repeat;">
-    <img src="imagens/drone.png">
+    <div class="drone-wrapper">
+  <img src="imagens/drone.png" alt="Drone" class="drone-img">
+
+  <div class="drone-card">
+    <h6>Drone Utilizado</h6>
+    <p>
+      DJI Mini 2<br>
+      4K HDR • Estabilização 3 Eixos<br>
+      Ideal para imagens aéreas profissionais
+    </p>
+  </div>
+</div>
     <!-- FOTO E SOBRE -->
     <section id="about" class="text-center text-lg-start">
       <h2 class="fw-bold display-6 mb-4">Quem sou eu</h2>
